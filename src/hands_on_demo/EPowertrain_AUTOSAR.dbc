@@ -1,0 +1,225 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Motor_Control_ECU Battery_Management_ECU Gateway_ECU Diagnostic_Tester HMI_Display Body_Control_ECU Charger_ECU
+
+BO_ 256 Motor_Control_Command: 8 Motor_Control_ECU
+ SG_ Motor_Torque_Request : 0|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "Nm" Gateway_ECU,HMI_Display
+ SG_ Motor_Speed_Request : 16|16@1+ (1,0) [0|65535] "rpm" Gateway_ECU,HMI_Display
+ SG_ Motor_Enable : 32|1@1+ (1,0) [0|1] "" Gateway_ECU,HMI_Display
+ SG_ Motor_Direction : 33|1@1+ (1,0) [0|1] "" Gateway_ECU,HMI_Display
+ SG_ Motor_Control_Mode : 34|2@1+ (1,0) [0|3] "" Gateway_ECU,HMI_Display
+
+BO_ 257 Motor_Status_Feedback: 8 Motor_Control_ECU
+ SG_ Motor_Actual_Torque : 0|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "Nm" Gateway_ECU,HMI_Display
+ SG_ Motor_Actual_Speed : 16|16@1+ (1,0) [0|65535] "rpm" Gateway_ECU,HMI_Display
+ SG_ Motor_Temperature : 32|8@1+ (1,-40) [-40|215] "degC" Gateway_ECU,HMI_Display
+ SG_ Motor_Fault_Status : 40|8@1+ (1,0) [0|255] "" Gateway_ECU,HMI_Display
+ SG_ Motor_State : 48|3@1+ (1,0) [0|7] "" Gateway_ECU,HMI_Display
+
+BO_ 258 PWM_Control_Status: 8 Motor_Control_ECU
+ SG_ PWM_DutyCycle_U : 0|16@1+ (0.01,0) [0|100] "%" Battery_Management_ECU,Gateway_ECU
+ SG_ PWM_DutyCycle_V : 16|16@1+ (0.01,0) [0|100] "%" Battery_Management_ECU,Gateway_ECU
+ SG_ PWM_DutyCycle_W : 32|16@1+ (0.01,0) [0|100] "%" Battery_Management_ECU,Gateway_ECU
+ SG_ PWM_Frequency : 48|16@1+ (1,0) [0|65535] "Hz" Battery_Management_ECU,Gateway_ECU
+
+BO_ 259 SVPWM_Algorithm_Data: 8 Motor_Control_ECU
+ SG_ SVPWM_Sector : 0|3@1+ (1,0) [0|6] "" Gateway_ECU,Diagnostic_Tester
+ SG_ SVPWM_VRef_Magnitude : 8|16@1+ (0.1,0) [0|6553.5] "V" Gateway_ECU,Diagnostic_Tester
+ SG_ SVPWM_Angle : 24|16@1+ (0.01,0) [0|359.99] "deg" Gateway_ECU,Diagnostic_Tester
+ SG_ SVPWM_DeadTime : 40|8@1+ (10,0) [0|2550] "ns" Gateway_ECU,Diagnostic_Tester
+
+BO_ 512 Battery_Status_Primary: 8 Battery_Management_ECU
+ SG_ Battery_Voltage_Total : 0|16@1+ (0.1,0) [0|6553.5] "V" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Battery_Current : 16|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "A" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Battery_SOC : 32|8@1+ (0.5,0) [0|100] "%" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Battery_Temperature_Max : 40|8@1+ (1,-40) [-40|215] "degC" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Battery_State_Of_Health : 48|8@1+ (0.5,0) [0|100] "%" Gateway_ECU,HMI_Display
+
+BO_ 513 Battery_Cell_Voltages: 8 Battery_Management_ECU
+ SG_ Cell_Voltage_Max : 0|16@1+ (0.001,0) [0|5] "V" Motor_Control_ECU,Gateway_ECU
+ SG_ Cell_Voltage_Min : 16|16@1+ (0.001,0) [0|5] "V" Motor_Control_ECU,Gateway_ECU
+ SG_ Cell_Voltage_Delta : 32|16@1+ (0.001,0) [0|1] "V" Motor_Control_ECU,Gateway_ECU
+ SG_ Cell_Balance_Status : 48|16@1+ (1,0) [0|65535] "" Motor_Control_ECU,Gateway_ECU
+
+BO_ 514 Battery_Safety_Status: 8 Battery_Management_ECU
+ SG_ Safety_Contactor_Precharge : 0|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Safety_Contactor_Positive : 1|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Safety_Contactor_Negative : 2|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Safety_Emergency_Disconnect : 3|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Safety_Isolation_Resistance : 8|16@1+ (1,0) [0|65535] "kOhm" Motor_Control_ECU,Gateway_ECU
+ SG_ Safety_Response_Time : 24|8@1+ (0.1,0) [0|25.5] "ms" Motor_Control_ECU,Gateway_ECU
+
+BO_ 515 Battery_Fault_Status: 8 Battery_Management_ECU
+ SG_ Fault_Overvoltage : 0|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Undervoltage : 1|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Overcurrent : 2|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Overtemperature : 3|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Cell_Imbalance : 4|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Isolation : 5|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_CAN_Communication : 6|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+ SG_ Fault_Internal_Error : 7|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Gateway_ECU,HMI_Display
+
+BO_ 768 System_Status: 8 Gateway_ECU
+ SG_ System_State : 0|3@1+ (1,0) [0|7] "" Motor_Control_ECU,Battery_Management_ECU,HMI_Display
+ SG_ System_Ready : 3|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Battery_Management_ECU,HMI_Display
+ SG_ Vehicle_Speed : 8|16@1+ (0.1,0) [0|6553.5] "km/h" Motor_Control_ECU,Battery_Management_ECU,HMI_Display
+ SG_ System_Power_Consumption : 24|16@1+ (10,0) [0|655350] "W" Motor_Control_ECU,Battery_Management_ECU,HMI_Display
+ SG_ Charging_Status : 40|2@1+ (1,0) [0|3] "" Motor_Control_ECU,Battery_Management_ECU,HMI_Display
+
+BO_ 1792 UDS_Request: 8 Diagnostic_Tester
+ SG_ UDS_Service_ID : 0|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte1 : 8|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte2 : 16|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte3 : 24|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte4 : 32|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte5 : 40|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte6 : 48|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+ SG_ UDS_Data_Byte7 : 56|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Gateway_ECU
+
+BO_ 1800 UDS_Response_MCU: 8 Motor_Control_ECU
+ SG_ UDS_Response_Service : 0|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data1 : 8|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data2 : 16|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data3 : 24|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data4 : 32|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data5 : 40|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data6 : 48|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data7 : 56|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+
+BO_ 1808 UDS_Response_BMU: 8 Battery_Management_ECU
+ SG_ UDS_Response_Service : 0|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data1 : 8|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data2 : 16|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data3 : 24|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data4 : 32|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data5 : 40|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data6 : 48|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+ SG_ UDS_Response_Data7 : 56|8@1+ (1,0) [0|255] "" Diagnostic_Tester,Gateway_ECU
+
+BO_ 1024 Charger_Control: 8 Charger_ECU
+ SG_ Charger_Enable : 0|1@1+ (1,0) [0|1] "" Battery_Management_ECU,Gateway_ECU
+ SG_ Charger_Voltage_Request : 8|16@1+ (0.1,0) [0|6553.5] "V" Battery_Management_ECU,Gateway_ECU
+ SG_ Charger_Current_Request : 24|16@1+ (0.1,0) [0|6553.5] "A" Battery_Management_ECU,Gateway_ECU
+ SG_ Charger_Mode : 40|2@1+ (1,0) [0|3] "" Battery_Management_ECU,Gateway_ECU
+
+BO_ 1025 Charger_Status: 8 Charger_ECU
+ SG_ Charger_Voltage_Actual : 0|16@1+ (0.1,0) [0|6553.5] "V" Battery_Management_ECU,Gateway_ECU,HMI_Display
+ SG_ Charger_Current_Actual : 16|16@1+ (0.1,0) [0|6553.5] "A" Battery_Management_ECU,Gateway_ECU,HMI_Display
+ SG_ Charger_Power_Actual : 32|16@1+ (10,0) [0|655350] "W" Battery_Management_ECU,Gateway_ECU,HMI_Display
+ SG_ Charger_Fault_Status : 48|8@1+ (1,0) [0|255] "" Battery_Management_ECU,Gateway_ECU,HMI_Display
+
+BO_ 2047 Network_Management: 8 Gateway_ECU
+ SG_ NM_Source_Node : 0|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Body_Control_ECU,Charger_ECU
+ SG_ NM_Destination_Node : 8|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Body_Control_ECU,Charger_ECU
+ SG_ NM_Opcode : 16|8@1+ (1,0) [0|255] "" Motor_Control_ECU,Battery_Management_ECU,Body_Control_ECU,Charger_ECU
+ SG_ NM_Sleep_Request : 24|1@1+ (1,0) [0|1] "" Motor_Control_ECU,Battery_Management_ECU,Body_Control_ECU,Charger_ECU
+
+CM_ BO_ 256 "Motor control command from gateway to motor control ECU";
+CM_ BO_ 257 "Motor status feedback including actual torque, speed, and faults";
+CM_ BO_ 258 "PWM control status for 3-phase motor control (20kHz SVPWM)";
+CM_ BO_ 259 "SVPWM algorithm data including sector calculation and reference voltage";
+CM_ BO_ 512 "Primary battery status including voltage, current, SOC, and temperature";
+CM_ BO_ 513 "Battery cell voltage monitoring for balancing and safety";
+CM_ BO_ 514 "Battery safety system status including contactor states and isolation";
+CM_ BO_ 515 "Battery fault status register with individual fault bits";
+CM_ BO_ 768 "Overall system status and power management";
+CM_ BO_ 1792 "UDS diagnostic request message for bootloader and service functions";
+CM_ BO_ 1800 "UDS diagnostic response from Motor Control ECU";
+CM_ BO_ 1808 "UDS diagnostic response from Battery Management ECU";
+CM_ BO_ 1024 "Charger control commands for DC fast charging";
+CM_ BO_ 1025 "Charger status feedback during charging operations";
+CM_ BO_ 2047 "CAN network management for sleep/wake coordination";
+
+CM_ SG_ 256 Motor_Torque_Request "Requested motor torque from vehicle controller";
+CM_ SG_ 256 Motor_Speed_Request "Requested motor speed in RPM";
+CM_ SG_ 256 Motor_Enable "Motor enable signal - 0: Disabled, 1: Enabled";
+CM_ SG_ 256 Motor_Direction "Motor rotation direction - 0: Forward, 1: Reverse";
+CM_ SG_ 256 Motor_Control_Mode "Control mode - 0: Torque, 1: Speed, 2: Position, 3: Test";
+
+CM_ SG_ 257 Motor_Actual_Torque "Actual motor torque feedback from control loop";
+CM_ SG_ 257 Motor_Actual_Speed "Actual motor speed in RPM from encoder";
+CM_ SG_ 257 Motor_Temperature "Motor winding temperature from thermal sensor";
+CM_ SG_ 257 Motor_Fault_Status "Motor fault status bitmap - 0: No fault, >0: Fault code";
+CM_ SG_ 257 Motor_State "Motor state machine - 0: Init, 1: Ready, 2: Run, 3: Fault, 4: Shutdown";
+
+CM_ SG_ 259 SVPWM_Sector "Current SVPWM sector (1-6) for 3-phase control";
+CM_ SG_ 259 SVPWM_VRef_Magnitude "Reference voltage magnitude for SVPWM";
+CM_ SG_ 259 SVPWM_Angle "Electrical angle in degrees for SVPWM calculation";
+CM_ SG_ 259 SVPWM_DeadTime "PWM dead-time in nanoseconds (typically 500ns)";
+
+CM_ SG_ 514 Safety_Response_Time "CDD safety system response time in milliseconds";
+CM_ SG_ 514 Safety_Isolation_Resistance "Battery isolation resistance to chassis";
+
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "ProtocolType" STRING ;
+BA_DEF_ "DatabaseVersion" STRING ;
+BA_DEF_ BO_ "CycleTime" INT 0 3600000;
+BA_DEF_ SG_ "StartValue" FLOAT 0 0;
+BA_DEF_ BU_ "NodeLayerModules" STRING ;
+BA_DEF_ BU_ "ECUInstallation" STRING ;
+
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "ProtocolType" "J1939";
+BA_DEF_DEF_ "DatabaseVersion" "";
+BA_DEF_DEF_ "CycleTime" 100;
+BA_DEF_DEF_ "StartValue" 0;
+BA_DEF_DEF_ "NodeLayerModules" "";
+BA_DEF_DEF_ "ECUInstallation" "";
+
+BA_ "DatabaseVersion" "E-Powertrain_AUTOSAR_CAN_Database_v2.0";
+BA_ "BusType" "CAN";
+BA_ "ProtocolType" "CAN 2.0A";
+
+BA_ "CycleTime" BO_ 256 20;
+BA_ "CycleTime" BO_ 257 20;
+BA_ "CycleTime" BO_ 258 20;
+BA_ "CycleTime" BO_ 259 100;
+BA_ "CycleTime" BO_ 512 100;
+BA_ "CycleTime" BO_ 513 500;
+BA_ "CycleTime" BO_ 514 50;
+BA_ "CycleTime" BO_ 515 100;
+BA_ "CycleTime" BO_ 768 100;
+BA_ "CycleTime" BO_ 1024 1000;
+BA_ "CycleTime" BO_ 1025 1000;
+BA_ "CycleTime" BO_ 2047 5000;
+
+BA_ "NodeLayerModules" BU_ Motor_Control_ECU "AUTOSAR_MCAL_PWM,Vector_BSW,CAN_TP";
+BA_ "NodeLayerModules" BU_ Battery_Management_ECU "AUTOSAR_CDD_Safety,Vector_BSW,CAN_TP";
+BA_ "NodeLayerModules" BU_ Gateway_ECU "AUTOSAR_BSW,CAN_Gateway,UDS_Router";
+BA_ "NodeLayerModules" BU_ Diagnostic_Tester "Vector_UDS_Client,CANoe_Diagnostic";
+
+VAL_ 256 Motor_Control_Mode 0 "Torque_Control" 1 "Speed_Control" 2 "Position_Control" 3 "Test_Mode";
+VAL_ 257 Motor_State 0 "Init" 1 "Ready" 2 "Running" 3 "Fault" 4 "Shutdown" 5 "Emergency_Stop";
+VAL_ 768 System_State 0 "Off" 1 "Starting" 2 "Ready" 3 "Driving" 4 "Charging" 5 "Service" 6 "Fault" 7 "Emergency";
+VAL_ 768 Charging_Status 0 "Not_Connected" 1 "Connected" 2 "Charging" 3 "Fault";
+VAL_ 1024 Charger_Mode 0 "CC_Mode" 1 "CV_Mode" 2 "Trickle_Mode" 3 "Fault_Mode";

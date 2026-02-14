@@ -1,0 +1,57 @@
+# Build artifacts and executables
+*.exe
+*.o
+*.obj
+*.bin
+*.hex
+*.elf
+*.map
+*.lst
+*.d
+*.out
+*.a
+*.lib
+*.dll
+*.so
+
+# IDE and toolchain specific
+/.metadata/
+/.settings/
+/.project
+/.cproject
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+*.workspace
+
+# Build directories
+build/
+Debug/
+Release/
+obj/
+
+# Generated documentation
+docs/html/
+docs/latex/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.log
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Test results
+test_results.log
+test_report.json
+
+# S32DS and other IDE files
+RemoteSystemsTempFiles/
+
+# Simulation and model files (keep source, ignore generated)
+*.slx.autosave
+*.slx.original

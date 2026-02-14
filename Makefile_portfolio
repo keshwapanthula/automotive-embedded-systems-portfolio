@@ -1,0 +1,49 @@
+# Portfolio Demo Makefile
+# Automotive Embedded Software Engineering Portfolio
+# Demonstrates 9+ years of experience in AUTOSAR, EV Systems, and Safety-Critical software
+
+CC = gcc
+TARGET = automotive_portfolio_demo
+SOURCE = src/portfolio_demo.c
+CFLAGS = -Wall -Wextra -std=c11 -O2 -g3
+
+# Build targets
+.PHONY: all clean demo run
+
+all: demo
+
+demo: $(TARGET).exe
+
+$(TARGET).exe: $(SOURCE)
+	@echo "============================================="
+	@echo "Building Automotive Portfolio Demonstration"
+	@echo "============================================="
+	$(CC) $(CFLAGS) -o $(TARGET).exe $(SOURCE)
+	@echo ""
+	@echo "✓ Portfolio demo compiled successfully!"
+	@echo "✓ Ready to demonstrate 9+ years automotive experience"
+	@echo ""
+
+run: demo
+	@echo "🚀 Launching automotive portfolio demonstration..."
+	@echo ""
+	./$(TARGET).exe
+
+clean:
+	del /Q *.exe 2>nul || true
+	@echo "✓ Clean completed"
+
+help:
+	@echo "Automotive Portfolio Makefile"
+	@echo "=============================="
+	@echo ""
+	@echo "Targets:"
+	@echo "  demo    - Build portfolio demonstration"
+	@echo "  run     - Build and run demonstration"  
+	@echo "  clean   - Remove build artifacts"
+	@echo "  help    - Show this help message"
+	@echo ""
+	@echo "Experience Areas Demonstrated:"
+	@echo "  • AUTOSAR Classic Platform (Ford Motor Corporation)"
+	@echo "  • EV Powertrain Control (Advanced Battery Management)"
+	@echo "  • Safety-Critical Systems (ISO 26262 ASIL-D, Gentex)"

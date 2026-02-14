@@ -1,0 +1,7 @@
+r
+h
+loadbin build/bootloader.bin 0x00000000
+verifybin build/bootloader.bin 0x00000000
+r
+g
+q

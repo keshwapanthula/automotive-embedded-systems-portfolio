@@ -1,0 +1,2 @@
+eclipse.preferences.version=1
+xpand.outlets=COUTLET@${project_loc}/coutlet?protectedRegion\=true;HOUTLET@${project_loc}/houtlet?protectedRegion\=true;MAKEOUTLET@${project_loc}/makeoutlet?protectedRegion\=true

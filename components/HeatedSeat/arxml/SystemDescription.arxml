@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AUTOSAR System Description for Heated Seat Component
+  Defines ECU extract, system mapping, and resource allocation
+-->
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00051.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="system-desc-001">
+      <SHORT-NAME>System</SHORT-NAME>
+      
+      <!-- ECU Instance -->
+      <ELEMENTS>
+        <ECU-INSTANCE>
+          <SHORT-NAME>BodyControlECU</SHORT-NAME>
+          <COM-CONFIG-GW-TIME-BASE>0.01</COM-CONFIG-GW-TIME-BASE>
+          <ECU-INSTANCE-PROPS>
+            <ECU-INSTANCE-PROPS>
+              <SHORT-NAME>EcuInstanceProps</SHORT-NAME>
+            </ECU-INSTANCE-PROPS>
+          </ECU-INSTANCE-PROPS>
+          <COMM-CONTROLLERS>
+            <CAN-COMMUNICATION-CONTROLLER>
+              <SHORT-NAME>CAN_Controller_0</SHORT-NAME>
+              <CAN-CONTROLLER-ATTRIBUTES>
+                <CAN-CONTROLLER-FD-ATTRIBUTES>
+                  <BAUDRATE>500000</BAUDRATE>
+                </CAN-CONTROLLER-FD-ATTRIBUTES>
+              </CAN-CONTROLLER-ATTRIBUTES>
+            </CAN-COMMUNICATION-CONTROLLER>
+          </COMM-CONTROLLERS>
+        </ECU-INSTANCE>
+        
+        <!-- System Description -->
+        <SYSTEM>
+          <SHORT-NAME>HeatedSeatSystem</SHORT-NAME>
+          <MAPPINGS>
+            <SYSTEM-MAPPING>
+              <SHORT-NAME>HeatedSeatSystemMapping</SHORT-NAME>
+              <SW-MAPPINGS>
+                <!-- Map HeatingController SWC to ECU -->
+                <SWC-TO-ECU-MAPPING>
+                  <SHORT-NAME>HeatingController_Mapping</SHORT-NAME>
+                  <COMPONENT-IREFS>
+                    <COMPONENT-IREF>
+                      <CONTEXT-COMPOSITION-REF DEST="ROOT-SW-COMPOSITION-PROTOTYPE">/System/HeatedSeatComposition</CONTEXT-COMPOSITION-REF>
+                      <TARGET-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ARRoot/HeatingControllerInstance</TARGET-COMPONENT-REF>
+                    </COMPONENT-IREF>
+                  </COMPONENT-IREFS>
+                  <ECU-INSTANCE-REF DEST="ECU-INSTANCE">/System/BodyControlECU</ECU-INSTANCE-REF>
+                </SWC-TO-ECU-MAPPING>
+                
+                <!-- Map Coil SWC to ECU -->
+                <SWC-TO-ECU-MAPPING>
+                  <SHORT-NAME>CoilLeft_Mapping</SHORT-NAME>
+                  <COMPONENT-IREFS>
+                    <COMPONENT-IREF>
+                      <CONTEXT-COMPOSITION-REF DEST="ROOT-SW-COMPOSITION-PROTOTYPE">/System/HeatedSeatComposition</CONTEXT-COMPOSITION-REF>
+                      <TARGET-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ARRoot/CoilLeftInstance</TARGET-COMPONENT-REF>
+                    </COMPONENT-IREF>
+                  </COMPONENT-IREFS>
+                  <ECU-INSTANCE-REF DEST="ECU-INSTANCE">/System/BodyControlECU</ECU-INSTANCE-REF>
+                </SWC-TO-ECU-MAPPING>
+                
+                <!-- Map LED SWC to ECU -->
+                <SWC-TO-ECU-MAPPING>
+                  <SHORT-NAME>LedLeft_Mapping</SHORT-NAME>
+                  <COMPONENT-IREFS>
+                    <COMPONENT-IREF>
+                      <CONTEXT-COMPOSITION-REF DEST="ROOT-SW-COMPOSITION-PROTOTYPE">/System/HeatedSeatComposition</CONTEXT-COMPOSITION-REF>
+                      <TARGET-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/ARRoot/LedLeftInstance</TARGET-COMPONENT-REF>
+                    </COMPONENT-IREF>
+                  </COMPONENT-IREFS>
+                  <ECU-INSTANCE-REF DEST="ECU-INSTANCE">/System/BodyControlECU</ECU-INSTANCE-REF>
+                </SWC-TO-ECU-MAPPING>
+              </SW-MAPPINGS>
+            </SYSTEM-MAPPING>
+          </MAPPINGS>
+        </SYSTEM>
+        
+        <!-- Root Software Composition -->
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>HeatedSeatComposition</SHORT-NAME>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>HeatingControllerInstance</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/ARRoot/HeatingControllerType</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>CoilLeftInstance</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/ARRoot/CoilType</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>CoilRightInstance</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/ARRoot/CoilType</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>LedLeftInstance</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/ARRoot/LedDialType</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>LedRightInstance</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/ARRoot/LedDialType</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+          
+          <!-- Assembly Connectors (Port Connections) -->
+          <CONNECTORS>
+            <ASSEMBLY-SW-CONNECTOR>
+              <SHORT-NAME>HeatingController_to_CoilLeft</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/System/HeatedSeatComposition/CoilLeftInstance</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ARRoot/CoilType/Coil_ServerOp</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/System/HeatedSeatComposition/HeatingControllerInstance</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ARRoot/HeatingControllerType/HeatingElementLeft</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            
+            <ASSEMBLY-SW-CONNECTOR>
+              <SHORT-NAME>HeatingController_to_LedLeft</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/System/HeatedSeatComposition/HeatingControllerInstance</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/ARRoot/HeatingControllerType/DialLedLeft</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/System/HeatedSeatComposition/LedLeftInstance</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/ARRoot/LedDialType/Led</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+          </CONNECTORS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launchConfiguration type="com.nxp.mcuxpresso.ide.debug.core.launchConfigurationType.gdb.s32ds">
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.enable.semihosting" value="false"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.flash.after.build" value="true"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.halt.at.main" value="true"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.debugger.device" value="S32K312"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.debugger.interface" value="SWD"/>
+<intAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.debugger.speed" value="1000"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.debugger.type" value="S32K3_EVB_OpenSDA"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.erase.flash" value="true"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.flash.driver" value="S32K3xx_1M.cfx"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.gdb.init" value="set mem inaccessible-by-default off&#13;&#10;set tcp connect-timeout 30"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.halt.at.startup" value="true"/>
+<stringAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.program.path" value="${workspace_loc:/${project_name}/Debug/${project_name}.elf}"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.reset.after.flash" value="true"/>
+<booleanAttribute key="com.nxp.mcuxpresso.ide.debug.core.attribute.verify.flash" value="true"/>
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+<listEntry value="/S32K312_Bootloader"/>
+</listAttribute>
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+<listEntry value="4"/>
+</listAttribute>
+<stringAttribute key="org.eclipse.debug.core.source_locator_id" value="org.eclipse.cdt.debug.core.sourceLocator"/>
+<stringAttribute key="org.eclipse.dsf.launch.MEMORY_BLOCKS" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;&lt;memoryBlockExpressionList context=&quot;reserved-for-future-use&quot;/&gt;"/>
+</launchConfiguration>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00051.xsd">
+	<!-- AUTOSAR General Definitions -->
+	<!--
+    Document Owner:                 AUTOSAR
+    Document Responsibility:        AUTOSAR
+    Document Identification Number: 636
+    Document Status:                published
+    Part of AUTOSAR Standard:       Adaptive Platform
+    Part of AUTOSAR Release:        R22-11
+    -->
+	<!--
+    Disclaimer
+
+    This work (specification and/or software implementation) and the material
+    contained in it, as released by AUTOSAR, is for the purpose of information
+    only. AUTOSAR and the companies that have contributed to it shall not be liable
+    for any use of the work.
+
+    The material contained in this work is protected by copyright and other types
+    of intellectual property rights. The commercial exploitation of the material
+    contained in this work requires a license to such intellectual property rights.
+
+    This work may be utilized or reproduced without any modification, in any form
+    or by any means, for informational purposes only. For any other purpose, no
+    part of the work may be utilized or reproduced, in any form or by any means,
+    without permission in writing from the publisher.
+
+    The work has been developed for automotive applications only. It has neither
+    been developed, nor tested for non-automotive applications.
+
+    The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+ -->
+	<ADMIN-DATA>
+		<LANGUAGE>EN</LANGUAGE>
+		<USED-LANGUAGES>
+			<L-10 L="EN" xml:space="default">English</L-10>
+		</USED-LANGUAGES>
+	</ADMIN-DATA>
+	<AR-PACKAGES>
+		<!-- AR-Package: AUTOSAR -->
+		<AR-PACKAGE>
+			<SHORT-NAME>AUTOSAR</SHORT-NAME>
+			<AR-PACKAGES>
+				<AR-PACKAGE>
+					<!-- AR-Package: GenDef -->
+					<SHORT-NAME>GenDef</SHORT-NAME>
+					<AR-PACKAGES>
+						<AR-PACKAGE>
+							<!-- AR-Package: ApApplicationErrorDomains -->
+							<SHORT-NAME>ApApplicationErrorDomains</SHORT-NAME>
+							<CATEGORY>STANDARD</CATEGORY>
+							<ELEMENTS>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/core/future_error_domain.h -->
+									<SHORT-NAME>Future</SHORT-NAME>
+									<VALUE>0x8000000000000013</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/core/core_error_domain.h -->
+									<SHORT-NAME>Core</SHORT-NAME>
+									<VALUE>0x8000000000000014</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/per/per_error_domain.h -->
+									<SHORT-NAME>Per</SHORT-NAME>
+									<VALUE>0x8000000000000101</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/exec/exec_error_domain.h -->
+									<SHORT-NAME>Exec</SHORT-NAME>
+									<VALUE>0x8000000000000202</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/diag/diag_error_domain.h -->
+									<SHORT-NAME>Diag</SHORT-NAME>
+									<VALUE>0x8000000000000401</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/diag/diag_error_domain.h -->
+									<SHORT-NAME>DiagReporting</SHORT-NAME>
+									<VALUE>0x8000000000000402</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/diag/diag_error_domain.h -->
+									<SHORT-NAME>DiagOffer</SHORT-NAME>
+									<VALUE>0x8000000000000403</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/diag/diag_uds_nrc_error_domain.h -->
+									<SHORT-NAME>DiagUdsNrc</SHORT-NAME>
+									<VALUE>0x8000000000000411</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+                                    <!-- ara/phm/phm_error_domain.h -->
+                                <SHORT-NAME>Phm</SHORT-NAME>
+                                <VALUE>0x8000000000000602</VALUE>
+                                </AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/com/com_error_domain.h -->
+									<SHORT-NAME>Com</SHORT-NAME>
+									<VALUE>0x8000000000001267</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/com/e2e/e2e_error_domain.h -->
+									<SHORT-NAME>ComE2e</SHORT-NAME>
+									<VALUE>0x8000000000001268</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/com/cg/cg_error_domain.h -->
+									<SHORT-NAME>ComCg</SHORT-NAME>
+									<VALUE>0x8000000000001270</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/com/secoc/fvm_error_domain.h -->
+									<SHORT-NAME>ComSecocFvm</SHORT-NAME>
+									<VALUE>0x8000000000001271</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+								<AP-APPLICATION-ERROR-DOMAIN>
+									<!-- ara/com/raw/raw_error_domain.h -->
+									<SHORT-NAME>PerComRaw</SHORT-NAME>
+									<VALUE>0x8000000000001280</VALUE>
+								</AP-APPLICATION-ERROR-DOMAIN>
+							</ELEMENTS>
+						</AR-PACKAGE>
+					</AR-PACKAGES>
+				</AR-PACKAGE>
+			</AR-PACKAGES>
+		</AR-PACKAGE>
+	</AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,5 @@
+"r" 
+"loadfile build/Simple_Bootloader.hex" 
+"r" 
+"g" 
+"qc" 

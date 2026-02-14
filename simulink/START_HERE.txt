@@ -1,0 +1,123 @@
+╔═══════════════════════════════════════════════════════════╗
+║         MATLAB/Simulink Model-Based Design Demo          ║
+║         Battery Management & Safety Systems               ║
+╚═══════════════════════════════════════════════════════════╝
+
+📋 IMPORTANT: MATLAB Required!
+────────────────────────────────────────────────────────────
+These are MATLAB scripts, not Windows executables.
+You need MATLAB R2020b or later installed to run them.
+
+⚠️ NOTE: Simulink Models Not Included
+────────────────────────────────────────────────────────────
+The .slx model files in models/ directory will be CREATED
+automatically when you run the demo. They don't exist yet!
+
+The scripts will build them programmatically for you.
+
+🚀 QUICK START OPTIONS:
+────────────────────────────────────────────────────────────
+
+Option 1: Windows Batch Files (easiest)
+────────────────────────────────────────
+Double-click one of these batch files:
+
+  • Run_Demo.bat       → Runs complete automated demo
+  • Open_MATLAB.bat    → Opens MATLAB interactively
+
+Option 2: Run MATLAB from Command Prompt
+────────────────────────────────────────
+cd "c:\Workspace Embedded\simulink\scripts"
+matlab -batch Master_Demo
+
+Option 3: Open MATLAB GUI Manually
+────────────────────────────────────
+1. Open MATLAB
+2. In MATLAB Command Window, type:
+   >> cd('c:\Workspace Embedded\simulink\scripts')
+   >> Create_All_Models    % Creates the .slx files first
+   >> Master_Demo          % Then runs complete demo
+
+📁 WHAT WILL BE CREATED:
+────────────────────────────────────────────────────────────
+models/
+  BMS_Model.slx          - Battery management Simulink model
+  Safety_Model.slx       - Safety system Simulink model
+
+These are created by running Create_All_Models or Master_Demo
+scripts/
+  Master_Demo.m          - Complete workflow demo
+  BMS_Initialize.m       - Battery management parameters
+  Safety_Initialize.m    - Safety system parameters
+  Simulate_BMS.m         - Run BMS simulation
+  Build_BMS_Model.m      - Create Simulink model
+
+config/
+  CodeGen_Config.m       - Code generation settings
+
+📖 DOCUMENTATION:
+────────────────────────────────────────────────────────────
+• QUICKSTART.md  - 5-minute getting started guide
+• README.md      - Complete technical documentation
+
+⚙️ REQUIREMENTS:
+────────────────────────────────────────────────────────────
+Minimum:
+  ✓ MATLAB R2020b or later
+  ✓ Simulink
+
+For Code Generation:
+  ○ Embedded Coder
+  ○ Simulink Coder
+
+🎯 EXPECTED RESULTS:
+────────────────────────────────────────────────────────────
+When you run Master_Demo, you'll see:
+
+1. Parameter initialization messages
+2. BMS simulation running (1800 seconds)
+3. Six plots generated:
+   - State of Charge
+   - Pack Voltage
+   - Pack Current
+   - Temperature
+   - Power Limits
+   - Drive Cycle
+
+4. Results summary:
+   Initial SOC:      80.0 %
+   Final SOC:        65.3 %
+   Energy Used:      3.91 kWh
+   Max Temperature:  38.2 °C
+
+5. Files created:
+   BMS_SimulationResults.mat
+   (+ build directory if code generation enabled)
+
+🆘 TROUBLESHOOTING:
+────────────────────────────────────────────────────────────
+
+Problem: "MATLAB not found"
+Solution: Install MATLAB or add to PATH
+         Typical path: C:\Program Files\MATLAB\R2024a\bin
+
+Problem: "License checkout failed"  
+Solution: Ensure MATLAB license is valid
+         Simulation works without Embedded Coder
+         Code generation requires Embedded Coder license
+
+Problem: Plots not showing
+Solution: Run from MATLAB GUI instead of batch mode
+         Figures may be minimized - check taskbar
+
+Problem: "Model not found"
+Solution: Run Build_BMS_Model first to create .slx file
+         Or create model manually in Simulink
+
+📧 FOR MORE HELP:
+────────────────────────────────────────────────────────────
+See QUICKSTART.md and README.md for detailed instructions
+
+════════════════════════════════════════════════════════════
+Ready to Start? Double-click: Open_MATLAB.bat
+════════════════════════════════════════════════════════════
